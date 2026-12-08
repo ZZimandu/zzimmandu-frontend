@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Chiron_GoRound_TC } from "next/font/google";
 import { Suspense } from "react";
-import AuthContext from "@/app/contexts/authcontext";
+import { AuthProvider } from "@/app/contexts/authcontext";
 import Navbar from "@/app/ui/navbar";
 import "./globals.css";
 
@@ -23,7 +23,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${chiron.className} h-full scrollbar-thin scrollbar-thumb-taupe-400 antialiased`}
     >
       <body className="flex min-h-dvh flex-col items-center">
-        <AuthContext value={null}>
+        <AuthProvider>
           <Suspense
             fallback={
               <nav className="sticky top-0 z-30 flex h-14 w-full justify-center border-b border-taupe-300 bg-taupe-200" />
@@ -32,7 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Navbar />
           </Suspense>
           {children}
-        </AuthContext>
+        </AuthProvider>
       </body>
     </html>
   );

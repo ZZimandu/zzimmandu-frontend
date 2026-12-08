@@ -1,14 +1,21 @@
 "use client";
-import React, { useState } from "react";
+import axios from "axios";
+import { useRouter } from "next/navigation";
+import React, { useState, useContext } from "react";
+import { AuthContext } from "@/app/contexts/authcontext";
 import clsx from "clsx";
 
 export default function LogInPage() {
+  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const auth = useContext(AuthContext);
+  if (auth === null) throw new Error();
+  const { setToken } = auth;
 
-  const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (email.trim() === "") {
       setErrorMsg("이메일을 입력해 주세요.");
@@ -24,10 +31,25 @@ export default function LogInPage() {
     }
     setErrorMsg("");
     setIsLoading(true);
+    try {
+      const result = await axios.post("http://3.38.151.36/api/auth/login", {
+        email,
+        password,
+      });
+      setToken(result.data.accessToken);
+      router.replace("/");
+    } catch (error) {
+      if (axios.isAxiosError(error)) {
+        setErrorMsg(error.response?.data?.message ?? "오류가 발생했습니다.");
+      } else {
+        setErrorMsg("오류가 발생했습니다.");
+      }
+    }
+    setIsLoading(false);
   };
 
   return (
-    <main className="mt-24 h-fit w-md">
+    <main className="mt-24 h-fit w-sm">
       <form
         onSubmit={(e) => handleSubmit(e)}
         className="flex w-full flex-col items-center justify-center gap-8 rounded-lg border border-taupe-300 p-8"
@@ -65,17 +87,17 @@ export default function LogInPage() {
         <button
           disabled={isLoading}
           className={clsx(
-            "w-full rounded-lg border py-4 font-medium transition-colors",
+            "w-full rounded-lg border py-4 font-medium transition-colors focus:outline-none",
             isLoading
               ? "cursor-not-allowed border-transparent bg-taupe-400 text-taupe-500"
-              : "cursor-pointer border-taupe-300 bg-transparent hover:bg-taupe-300",
+              : "cursor-pointer border-taupe-300 bg-transparent hover:bg-taupe-300 focus:bg-taupe-300",
           )}
         >
           확인
         </button>
 
         {errorMsg && (
-          <p className="w-full min-w-0 text-center font-medium wrap-anywhere text-red-700">
+          <p className="w-full min-w-0 text-center text-sm font-medium wrap-anywhere text-red-700">
             {errorMsg}
           </p>
         )}

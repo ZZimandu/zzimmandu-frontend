@@ -25,7 +25,8 @@ export default function PlaceFilter({ onClose }: { onClose: () => void }) {
         animate={{ scale: 1, y: 0 }}
         exit={{ scale: 0, y: 48 }}
         transition={{ type: "spring", duration: 0.4 }}
-        className="h-64 w-3xl rounded-lg bg-taupe-100"
+        onClick={(e) => e.stopPropagation()}
+        className="mx-2 h-64 w-full max-w-3xl rounded-lg border-2 border-taupe-200 bg-taupe-100 p-2 shadow-2xl shadow-taupe-300"
       ></motion.div>
     </motion.div>
   );
