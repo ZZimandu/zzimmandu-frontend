@@ -2,16 +2,13 @@
 import Link from "next/link";
 import { useSearchParams, usePathname, useRouter } from "next/navigation";
 import { useDebouncedCallback } from "use-debounce";
-import { useContext } from "react";
-import { AuthContext } from "@/app/contexts/authcontext";
+import { useAuth } from "@/app/contexts/authcontext";
 
 export default function Navbar() {
   const searchParams = useSearchParams();
   const pathname = usePathname();
   const { replace } = useRouter();
-  const auth = useContext(AuthContext);
-  if (auth === null) throw new Error();
-  const { token } = auth;
+  const { user } = useAuth();
 
   const handleSearch = useDebouncedCallback((term: string) => {
     const params = new URLSearchParams(searchParams);
@@ -33,7 +30,7 @@ export default function Navbar() {
           찜만두
         </Link>
 
-        {token && pathname === "/" && (
+        {user && pathname === "/" && (
           <input
             type="text"
             placeholder="여기에 검색"
@@ -43,24 +40,24 @@ export default function Navbar() {
           />
         )}
 
-        {token ? (
+        {user ? (
           <Link
             href="/profile"
-            className="flex w-16 shrink-0 items-center justify-center rounded-lg bg-transparent py-2 text-sm font-medium whitespace-nowrap transition-colors hover:bg-taupe-300 focus:bg-taupe-300 focus:outline-none"
+            className="flex w-16 shrink-0 items-center justify-center rounded-lg bg-transparent py-2 text-sm font-medium whitespace-nowrap outline-taupe-400 transition-colors hover:bg-taupe-300 focus:outline-1"
           >
             프로필
           </Link>
         ) : pathname !== "/auth/login" ? (
           <Link
             href="/auth/login"
-            className="flex w-16 shrink-0 items-center justify-center rounded-lg bg-transparent py-2 text-sm font-medium whitespace-nowrap transition-colors hover:bg-taupe-300 focus:bg-taupe-300 focus:outline-none"
+            className="flex w-16 shrink-0 items-center justify-center rounded-lg bg-transparent py-2 text-sm font-medium whitespace-nowrap outline-taupe-400 transition-colors hover:bg-taupe-300 focus:outline-1"
           >
             로그인
           </Link>
         ) : (
           <Link
             href="/auth/signup"
-            className="rounded-lg bg-transparent px-3 py-2 text-sm font-medium transition-colors hover:bg-taupe-300 focus:bg-taupe-300 focus:outline-none"
+            className="rounded-lg bg-transparent px-3 py-2 text-sm font-medium outline-taupe-400 transition-colors hover:bg-taupe-300 focus:outline-1"
           >
             회원가입
           </Link>

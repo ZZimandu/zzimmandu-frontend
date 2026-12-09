@@ -1,15 +1,6 @@
 import axios from "axios";
 import { NextResponse } from "next/server";
-
-type KakaoPlace = {
-  id: string;
-  place_name: string;
-  category_name: string;
-  road_address_name: string;
-  address_name: string;
-  phone: string;
-  place_url: string;
-};
+import type { KakaoPlace } from "@/app/types";
 
 type KakaoSearchResponse = {
   documents: KakaoPlace[];

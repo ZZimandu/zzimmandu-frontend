@@ -1,19 +1,17 @@
 "use client";
 import axios from "axios";
 import { useRouter } from "next/navigation";
-import React, { useState, useContext } from "react";
-import { AuthContext } from "@/app/contexts/authcontext";
+import React, { useState } from "react";
+import { useAuth } from "@/app/contexts/authcontext";
 import clsx from "clsx";
 
 export default function LogInPage() {
-  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const auth = useContext(AuthContext);
-  if (auth === null) throw new Error();
-  const { setToken } = auth;
+  const { login, user } = useAuth();
+  const router = useRouter();
 
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -32,12 +30,8 @@ export default function LogInPage() {
     setErrorMsg("");
     setIsLoading(true);
     try {
-      const result = await axios.post("http://3.38.151.36/api/auth/login", {
-        email,
-        password,
-      });
-      setToken(result.data.accessToken);
-      router.replace("/");
+      await login(email, password);
+      router.push("/");
     } catch (error) {
       if (axios.isAxiosError(error)) {
         setErrorMsg(error.response?.data?.message ?? "오류가 발생했습니다.");
@@ -48,8 +42,15 @@ export default function LogInPage() {
     setIsLoading(false);
   };
 
+  if (user)
+    return (
+      <main className="mt-8 flex h-full w-full flex-col items-center">
+        <p>이미 로그인된 상태입니다.</p>
+      </main>
+    );
+
   return (
-    <main className="mt-24 h-fit w-sm">
+    <main className="mt-8 h-fit w-sm">
       <form
         onSubmit={(e) => handleSubmit(e)}
         className="flex w-full flex-col items-center justify-center gap-8 rounded-lg border border-taupe-300 p-8"
@@ -64,7 +65,7 @@ export default function LogInPage() {
             name="email"
             type="email"
             placeholder="Email"
-            className="w-full border-b border-taupe-300 py-2 text-base focus:border-taupe-900 focus:outline-none disabled:cursor-not-allowed"
+            className="w-full border-b border-taupe-300 py-2 text-base transition-colors focus:border-taupe-900 focus:outline-none disabled:cursor-not-allowed"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
@@ -78,7 +79,7 @@ export default function LogInPage() {
             name="password"
             type="password"
             placeholder="Password"
-            className="w-full border-b border-taupe-300 py-2 text-base focus:border-taupe-900 focus:outline-none disabled:cursor-not-allowed"
+            className="w-full border-b border-taupe-300 py-2 text-base transition-colors focus:border-taupe-900 focus:outline-none disabled:cursor-not-allowed"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />
@@ -87,10 +88,10 @@ export default function LogInPage() {
         <button
           disabled={isLoading}
           className={clsx(
-            "w-full rounded-lg border py-4 font-medium transition-colors focus:outline-none",
+            "w-full rounded-lg border py-4 font-medium outline-taupe-400 transition-colors focus:outline-1",
             isLoading
-              ? "cursor-not-allowed border-transparent bg-taupe-400 text-taupe-500"
-              : "cursor-pointer border-taupe-300 bg-transparent hover:bg-taupe-300 focus:bg-taupe-300",
+              ? "cursor-not-allowed border-transparent bg-taupe-400 text-taupe-500 focus:outline-none"
+              : "cursor-pointer border-taupe-300 bg-transparent hover:bg-taupe-300",
           )}
         >
           확인

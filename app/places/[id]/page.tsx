@@ -8,7 +8,7 @@ export default async function PlaceDetailsPage({
   const { id } = await params;
 
   return (
-    <main className="mt-24 flex w-full max-w-3xl flex-col items-center gap-8">
+    <main className="mt-8 flex w-full max-w-3xl flex-col items-center gap-8">
       <PlaceDetails id={id} />
     </main>
   );

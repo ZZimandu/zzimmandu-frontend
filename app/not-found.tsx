@@ -5,7 +5,7 @@ export default function NotFoundPage() {
   const router = useRouter();
 
   return (
-    <main className="mt-24 flex w-full flex-col items-center gap-8">
+    <main className="mt-8 flex w-full flex-col items-center gap-8">
       <p>존재하지 않는 페이지 입니다.</p>
       <button
         onClick={() => router.back()}

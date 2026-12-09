@@ -1,6 +1,6 @@
 import PlaceList from "@/app/ui/place-list";
 
-export default function Home() {
+export default async function Home() {
   return (
     <main className="flex w-full flex-col">
       <PlaceList />
