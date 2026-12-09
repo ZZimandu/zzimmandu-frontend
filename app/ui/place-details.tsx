@@ -1,14 +1,11 @@
 "use client";
-import { useContext } from "react";
-import { AuthContext } from "@/app/contexts/authcontext";
+import { useAuth } from "@/app/contexts/authcontext";
 import Image from "next/image";
 
 export default function PlaceDetails({ id }: { id: string }) {
-  const auth = useContext(AuthContext);
-  if (auth === null) throw new Error();
-  const { token } = auth;
+  const { user } = useAuth();
 
-  if (!token) return <p>로그인 후에 사용할 수 있습니다.</p>;
+  if (!user) return <p>로그인 후에 사용할 수 있습니다.</p>;
 
   return (
     <>
