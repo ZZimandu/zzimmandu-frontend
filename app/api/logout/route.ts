@@ -7,9 +7,13 @@ export async function POST() {
 
   if (sessionId) {
     try {
-      await axios.post(`${process.env.BACKEND_URL}/api/auth/logout`, null, {
-        headers: { Cookie: `JSESSIONID=${sessionId}` },
-      });
+      await axios.post(
+        `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/auth/logout`,
+        null,
+        {
+          headers: { Cookie: `JSESSIONID=${sessionId}` },
+        },
+      );
     } catch (err) {
       console.error("Backend logout failed", err);
     }

@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { useAuth } from "@/app/contexts/auth-context";
 import clsx from "clsx";
 import SignUpSuccess from "@/app/ui/signup-success";
+import { api } from "@/app/lib/api";
 
 export default function SignUpPage() {
   const [email, setEmail] = useState("");
@@ -35,13 +36,10 @@ export default function SignUpPage() {
     setErrorMsg("");
     setIsLoading(true);
     try {
-      await axios.post(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/auth/signup`,
-        {
-          email,
-          password,
-        },
-      );
+      await api.post("/api/auth/signup", {
+        email,
+        password,
+      });
       setIsModalOpen(true);
     } catch (error) {
       if (axios.isAxiosError(error)) {
