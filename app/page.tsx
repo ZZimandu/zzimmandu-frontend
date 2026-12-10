@@ -1,6 +1,6 @@
 "use client";
 import { AnimatePresence } from "motion/react";
-import { useState, useEffect } from "react";
+import { Suspense, useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import { useAuth } from "@/app/contexts/auth-context";
 import { api } from "@/app/lib/api";
@@ -11,6 +11,20 @@ import PlaceForm from "@/app/ui/place-form";
 import PlaceFilter from "@/app/ui/place-filter";
 
 export default function HomePage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="mt-8 flex w-full flex-col items-center">
+          <p>불러오는 중...</p>
+        </main>
+      }
+    >
+      <Home />
+    </Suspense>
+  );
+}
+
+function Home() {
   const [placeList, setPlaceList] = useState<Place[]>([]);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
