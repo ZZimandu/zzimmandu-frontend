@@ -1,12 +1,14 @@
 "use client";
-import { useAuth } from "@/app/contexts/authcontext";
+import { useAuth } from "@/app/contexts/auth-context";
 
 export default function ProfilePage() {
-  const { user, logout } = useAuth();
+  const { user, loading, logout } = useAuth();
 
   return (
-    <main className="mt-8 flex h-full flex-col items-center gap-4">
-      {user ? (
+    <main className="mt-8 flex h-full flex-col items-center gap-8">
+      {loading ? (
+        <p>불러오는 중...</p>
+      ) : user ? (
         <>
           <p>{user.email}</p>
           <button

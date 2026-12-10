@@ -1,5 +1,5 @@
 "use client";
-import { useAuth } from "@/app/contexts/authcontext";
+import { useAuth } from "@/app/contexts/auth-context";
 import Image from "next/image";
 
 export default function PlaceDetails({ id }: { id: string }) {

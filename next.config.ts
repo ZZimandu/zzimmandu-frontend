@@ -15,6 +15,15 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  images: {
+    remotePatterns: [
+      {
+        protocol: "http",
+        hostname: "3.38.151.36",
+        pathname: "/images/**",
+      },
+    ],
+  },
 };
 
 export default nextConfig;

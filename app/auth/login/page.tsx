@@ -2,7 +2,7 @@
 import axios from "axios";
 import { useRouter } from "next/navigation";
 import React, { useState } from "react";
-import { useAuth } from "@/app/contexts/authcontext";
+import { useAuth } from "@/app/contexts/auth-context";
 import clsx from "clsx";
 
 export default function LogInPage() {
@@ -10,7 +10,7 @@ export default function LogInPage() {
   const [password, setPassword] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const { login, user } = useAuth();
+  const { user, loading, login } = useAuth();
   const router = useRouter();
 
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
@@ -41,6 +41,13 @@ export default function LogInPage() {
     }
     setIsLoading(false);
   };
+
+  if (loading)
+    return (
+      <main className="mt-8 flex h-full w-full flex-col items-center">
+        <p>불러오는 중...</p>
+      </main>
+    );
 
   if (user)
     return (

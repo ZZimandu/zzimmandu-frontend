@@ -2,13 +2,13 @@
 import Link from "next/link";
 import { useSearchParams, usePathname, useRouter } from "next/navigation";
 import { useDebouncedCallback } from "use-debounce";
-import { useAuth } from "@/app/contexts/authcontext";
+import { useAuth } from "@/app/contexts/auth-context";
 
 export default function Navbar() {
   const searchParams = useSearchParams();
   const pathname = usePathname();
   const { replace } = useRouter();
-  const { user } = useAuth();
+  const { user, loading } = useAuth();
 
   const handleSearch = useDebouncedCallback((term: string) => {
     const params = new URLSearchParams(searchParams);
@@ -40,7 +40,9 @@ export default function Navbar() {
           />
         )}
 
-        {user ? (
+        {loading ? (
+          <div />
+        ) : user ? (
           <Link
             href="/profile"
             className="flex w-16 shrink-0 items-center justify-center rounded-lg bg-transparent py-2 text-sm font-medium whitespace-nowrap outline-taupe-400 transition-colors hover:bg-taupe-300 focus:outline-1"

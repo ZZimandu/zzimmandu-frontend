@@ -3,7 +3,6 @@ import { redirect } from "next/navigation";
 
 export const api = axios.create({
   baseURL: "/api/proxy",
-  headers: { "Content-Type": "application/json" },
 });
 
 api.interceptors.response.use(

@@ -1,7 +1,7 @@
 "use client";
 import axios from "axios";
 import React, { useState } from "react";
-import { useAuth } from "@/app/contexts/authcontext";
+import { useAuth } from "@/app/contexts/auth-context";
 import clsx from "clsx";
 import SignUpSuccess from "@/app/ui/signup-success";
 
@@ -12,7 +12,7 @@ export default function SignUpPage() {
   const [errorMsg, setErrorMsg] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const { user } = useAuth();
+  const { user, loading } = useAuth();
 
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -35,10 +35,13 @@ export default function SignUpPage() {
     setErrorMsg("");
     setIsLoading(true);
     try {
-      await axios.post(`${process.env.BACKEND_URL}/api/auth/signup`, {
-        email,
-        password,
-      });
+      await axios.post(
+        `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/auth/signup`,
+        {
+          email,
+          password,
+        },
+      );
       setIsModalOpen(true);
     } catch (error) {
       if (axios.isAxiosError(error)) {
@@ -49,6 +52,13 @@ export default function SignUpPage() {
     }
     setIsLoading(false);
   };
+
+  if (loading)
+    return (
+      <main className="mt-8 flex h-full w-full flex-col items-center">
+        <p>불러오는 중...</p>
+      </main>
+    );
 
   if (user)
     return (

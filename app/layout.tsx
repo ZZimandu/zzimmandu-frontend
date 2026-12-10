@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Chiron_GoRound_TC } from "next/font/google";
 import { Suspense } from "react";
-import { AuthProvider } from "@/app/contexts/authcontext";
+import { AuthProvider } from "@/app/contexts/auth-context";
 import Navbar from "@/app/ui/navbar";
 import "./globals.css";
 

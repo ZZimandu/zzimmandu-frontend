@@ -5,7 +5,7 @@ export async function POST(req: Request) {
   const body = await req.json();
 
   const backendRes = await axios.post(
-    `${process.env.BACKEND_URL}/api/auth/login`,
+    `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/auth/login`,
     body,
     { validateStatus: () => true },
   );
